@@ -11,7 +11,14 @@
     <link data-trunk rel="icon" href="assets/icon.png" />
 
     <!-- trunk compila el binario a WebAssembly y genera el código que lo carga. -->
-    <link data-trunk rel="rust" data-bin="gba-app" data-wasm-opt="2" />
+    <!-- wasm-opt rechaza por defecto instrucciones que Rust ya genera: hay que permitirlas. -->
+    <link
+      data-trunk
+      rel="rust"
+      data-bin="gba-app"
+      data-wasm-opt="2"
+      data-wasm-opt-params="--enable-bulk-memory --enable-nontrapping-float-to-int --enable-sign-ext --enable-mutable-globals --enable-reference-types --enable-multivalue"
+    />
 
     <style>
       html,
