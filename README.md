@@ -6,7 +6,7 @@ A Game Boy Advance emulator written in Rust. It runs on Windows, on Linux and in
 
 [![CI](https://github.com/deimercaro-dev/GBA-emulator-console/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/deimercaro-dev/GBA-emulator-console/actions/workflows/ci.yml)
 
-[Download](https://github.com/deimercaro-dev/GBA-emulator-console/releases) · [Run it from the code](#run-it-from-the-code) · [How it works](#how-it-works) · [Documentation (Spanish)](#documentation) · [Leer en español](README.es.md)
+[Open it in your browser](https://deimercaro-dev.github.io/GBA-emulator-console/) · [Download](https://github.com/deimercaro-dev/GBA-emulator-console/releases) · [Run it from the code](#run-it-from-the-code) · [How it works](#how-it-works) · [Documentation (Spanish)](#documentation) · [Leer en español](README.es.md)
 
 ![The game Symbol★Merged running in the emulator: a star walks, jumps and opens a door with a switch](docs/capturas/gameplay.webp)
 
@@ -50,6 +50,8 @@ git clone https://github.com/deimercaro-dev/GBA-emulator-console.git
 cd GBA-emulator-console
 cargo run -p gba-app --release
 ```
+
+The [web version](https://deimercaro-dev.github.io/GBA-emulator-console/) needs a keyboard and a game file of your own, which stays in your browser.
 
 Press **Probar la demo** to try it without a game. The default keys are the arrows, `X` for A, `Z` for B, `A` and `S` for L and R, and `Enter` for Start.
 

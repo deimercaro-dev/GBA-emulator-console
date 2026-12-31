@@ -51,5 +51,13 @@
     <!-- La app elimina este aviso cuando termina de arrancar. -->
     <div id="loading">Cargando GBA-emulator-console…</div>
     <noscript>Esta página necesita JavaScript para ejecutar el emulador.</noscript>
+    <script>
+      // F5 guarda el estado y Ctrl+R reinicia el juego: sin esto, el navegador además
+      // recargaría la página y se perdería la partida en curso.
+      document.getElementById("gba-canvas").addEventListener("keydown", (event) => {
+        const reload = event.code === "KeyR" && (event.ctrlKey || event.metaKey);
+        if (event.code === "F5" || reload) event.preventDefault();
+      });
+    </script>
   </body>
 </html>
