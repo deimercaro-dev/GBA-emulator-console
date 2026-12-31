@@ -37,7 +37,7 @@ El core se verificó con la ROM de demostración y con `gba-tests`; la app, abri
 - Filtrar los canales PSG (hoy se muestrean sin suavizado y los tonos muy agudos producen *aliasing*).
 - Escrituras anchas no alineadas en la memoria de guardado (requiere que la CPU no alinee la dirección antes del bus).
 - Save states de la web en IndexedDB en lugar de `localStorage` (hoy solo caben unos cuatro).
-- Publicar la versión web en GitHub Pages (requiere repositorio público o plan de pago).
+- Botones táctiles para jugar en el móvil desde la versión web.
 - Incorporar [mgba-emu/suite](https://github.com/mgba-emu/suite) a los tests.
 - Rebobinado y filtros de imagen (corrección de color de la pantalla LCD).
 - Visores de depuración: CPU, tiles, paletas, sprites.

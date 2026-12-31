@@ -5,6 +5,15 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ## [Sin publicar]
 
+### Añadido
+
+- Versión web publicada en GitHub Pages desde `develop`, con avisos en la pantalla de inicio sobre privacidad y juegos libres.
+
+### Corregido
+
+- Web: la compilación optimizada fallaba en `wasm-opt`.
+- Web: `F5` y `Ctrl+R` recargaban la página además de guardar el estado o reiniciar el juego.
+
 ### Cambiado
 
 - Documentación: portada nueva en inglés y español, con capturas de un juego libre en lugar de juegos comerciales.

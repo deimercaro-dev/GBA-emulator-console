@@ -29,7 +29,9 @@ trunk build --release
 
 El sitio queda en `crates/gba-app/dist/`. Se puede publicar en cualquier alojamiento de archivos estáticos (GitHub Pages, Cloudflare Pages, Netlify...). Si no se sirve desde la raíz del dominio, hay que indicarlo: `trunk build --release --public-url /GBA-emulator-console/`.
 
-> GitHub Pages en un repositorio **privado** requiere un plan de pago. Con el repositorio público es gratuito.
+## Publicación automática
+
+La versión publicada está en <https://deimercaro-dev.github.io/GBA-emulator-console/>. El flujo `.github/workflows/pages.yml` la compila en cada pull request que toca el código y la publica cuando el cambio llega a `develop`.
 
 ## Diferencias con la versión de escritorio
 
@@ -49,6 +51,8 @@ Notas:
 - **El sonido empieza con la primera interacción.** Los navegadores no dejan que una página reproduzca audio hasta que el usuario pulsa una tecla o hace clic. La app abre la salida de sonido en ese momento.
 - **Los datos guardados son de ese navegador.** `localStorage` es propio de cada navegador y sitio, tiene un límite de unos 5 MB y se pierde si se borran los datos de navegación. Un save state de GBA ocupa unos 800 KB (algo más de 1 MB en base64), así que **caben unos cuatro estados en total** entre todos los juegos; al llenarse, guardar da un error y hay que sobrescribir una ranura usada. Las partidas del cartucho ocupan como mucho 128 KB.
 - **Un fallo del core cierra la página.** En escritorio, si el core se detiene ante hardware no soportado, la app muestra un error; en WebAssembly no se puede capturar y hay que recargar la página.
+- **Hace falta un teclado o un mando.** No hay botones táctiles, así que en un móvil se ve pero no se puede jugar.
+- **`F5` y `Ctrl+R` son de la app.** Guardan el estado y reinician el juego. Para recargar la página, usa el botón del navegador.
 - **Sin reloj en tiempo real.** Los juegos con reloj (RTC) no están probados en la web.
 - **Las ROMs no salen del equipo.** El archivo se lee en la propia página; no se sube a ningún servidor.
 

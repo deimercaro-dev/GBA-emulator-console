@@ -4,10 +4,21 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>GBA-emulator-console</title>
+    <meta
+      name="description"
+      content="Emulador de Game Boy Advance escrito en Rust. Abre un juego propio en el navegador: el archivo no se sube a ningún servidor."
+    />
     <link data-trunk rel="icon" href="assets/icon.png" />
 
     <!-- trunk compila el binario a WebAssembly y genera el código que lo carga. -->
-    <link data-trunk rel="rust" data-bin="gba-app" data-wasm-opt="2" />
+    <!-- wasm-opt rechaza por defecto instrucciones que Rust ya genera: hay que permitirlas. -->
+    <link
+      data-trunk
+      rel="rust"
+      data-bin="gba-app"
+      data-wasm-opt="2"
+      data-wasm-opt-params="--enable-bulk-memory --enable-nontrapping-float-to-int --enable-sign-ext --enable-mutable-globals --enable-reference-types --enable-multivalue"
+    />
 
     <style>
       html,
@@ -39,5 +50,14 @@
     <canvas id="gba-canvas"></canvas>
     <!-- La app elimina este aviso cuando termina de arrancar. -->
     <div id="loading">Cargando GBA-emulator-console…</div>
+    <noscript>Esta página necesita JavaScript para ejecutar el emulador.</noscript>
+    <script>
+      // F5 guarda el estado y Ctrl+R reinicia el juego: sin esto, el navegador además
+      // recargaría la página y se perdería la partida en curso.
+      document.getElementById("gba-canvas").addEventListener("keydown", (event) => {
+        const reload = event.code === "KeyR" && (event.ctrlKey || event.metaKey);
+        if (event.code === "F5" || reload) event.preventDefault();
+      });
+    </script>
   </body>
 </html>
