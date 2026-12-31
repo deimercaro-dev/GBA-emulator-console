@@ -1,0 +1,69 @@
+name: Web demo
+
+# Compila la versión web en cada pull request que la toca y la publica en GitHub Pages
+# cuando el cambio llega a develop.
+on:
+  push:
+    branches: [develop]
+    paths: &web
+      - "crates/**"
+      - "vendor/**"
+      - "Cargo.toml"
+      - "Cargo.lock"
+      - "rust-toolchain.toml"
+      - ".github/workflows/pages.yml"
+  pull_request:
+    paths: *web
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  CARGO_TERM_COLOR: always
+  TRUNK_VERSION: v0.22.3
+  TRUNK_SHA256: 755255661b7742c87dcf7f966d71c5b0b36cc45ab937305f3a5d297c46f5e797
+
+jobs:
+  build:
+    name: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+      - name: Instalar trunk
+        run: |
+          file=trunk-x86_64-unknown-linux-gnu.tar.gz
+          curl -fsSLO "https://github.com/trunk-rs/trunk/releases/download/$TRUNK_VERSION/$file"
+          echo "$TRUNK_SHA256  $file" | sha256sum --check
+          mkdir -p "$HOME/.local/bin"
+          tar -xzf "$file" -C "$HOME/.local/bin" trunk
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Compilar el sitio
+        working-directory: crates/gba-app
+        run: trunk build --release --locked --public-url "/${{ github.event.repository.name }}/"
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: crates/gba-app/dist
+
+  deploy:
+    name: deploy
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/develop'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

@@ -50,6 +50,8 @@ impl GbaApp {
             // La biblioteca y los recientes son rutas de disco, que en la web no existen.
             #[cfg(not(target_arch = "wasm32"))]
             self.game_lists(ui, &mut request);
+            #[cfg(target_arch = "wasm32")]
+            web_notes(ui);
         });
         ui.allocate_rect(area, egui::Sense::hover());
 
@@ -177,6 +179,20 @@ impl GbaApp {
             Color32::WHITE,
         );
     }
+}
+
+/// Lo que conviene saber al abrir la versión web por primera vez.
+#[cfg(target_arch = "wasm32")]
+fn web_notes(ui: &mut egui::Ui) {
+    ui.label("El juego se lee en tu navegador: no se sube a ningún servidor.");
+    ui.add_space(6.0);
+    ui.horizontal_wrapped(|ui| {
+        ui.label("¿No tienes ninguno?");
+        ui.hyperlink_to(
+            "Busca juegos libres en itch.io",
+            "https://itch.io/games/tag-game-boy-advance",
+        );
+    });
 }
 
 /// Fila de un juego: ocupa todo el ancho, con el nombre a la izquierda y `detail` a la

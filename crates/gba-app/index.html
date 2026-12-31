@@ -4,6 +4,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>GBA-emulator-console</title>
+    <meta
+      name="description"
+      content="Emulador de Game Boy Advance escrito en Rust. Abre un juego propio en el navegador: el archivo no se sube a ningún servidor."
+    />
     <link data-trunk rel="icon" href="assets/icon.png" />
 
     <!-- trunk compila el binario a WebAssembly y genera el código que lo carga. -->
@@ -39,5 +43,6 @@
     <canvas id="gba-canvas"></canvas>
     <!-- La app elimina este aviso cuando termina de arrancar. -->
     <div id="loading">Cargando GBA-emulator-console…</div>
+    <noscript>Esta página necesita JavaScript para ejecutar el emulador.</noscript>
   </body>
 </html>
