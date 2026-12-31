@@ -185,7 +185,7 @@ app                         gba-core                 core (vendor)
 
 ## `gba-app`
 
-Portada de `nes-app` ([replica-NES](https://github.com/DEIMER-PY/replica-NES)). Aplicación `eframe` (ventana con `winit`, render con `wgpu`, interfaz con `egui`).
+Portada de `nes-app` ([replica-NES](https://github.com/deimercaro-dev/replica-NES)). Aplicación `eframe` (ventana con `winit`, render con `wgpu`, interfaz con `egui`).
 
 | Módulo | Contenido |
 |---|---|
