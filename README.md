@@ -1,96 +1,74 @@
+<img src="docs/capturas/social.png" alt="GBA Emulator Console. Game Boy Advance games on your desktop and in your browser." width="100%">
+
 # GBA-emulator-console
 
-Emulador de **Game Boy Advance** escrito en Rust, para escritorio y web. Es el segundo paso de una serie
-(NES → GBA → Nintendo DS): continúa el trabajo de [replica-NES](https://github.com/DEIMER-PY/replica-NES)
-y prepara el terreno para la DS, que reutiliza la misma CPU (ARM7TDMI).
+A Game Boy Advance emulator written in Rust. It runs on Windows, on Linux and in the browser.
 
-> **Estado:** funciona en escritorio (Windows y Linux) y en el navegador; probado con cuatro juegos
-> comerciales (ver [Probado con](#probado-con)). Ver [docs/ROADMAP.md](docs/ROADMAP.md).
+[![CI](https://github.com/deimercaro-dev/GBA-emulator-console/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/deimercaro-dev/GBA-emulator-console/actions/workflows/ci.yml)
 
-| <img src="docs/capturas/crash.png" alt="Crash Bandicoot" width="220"><br><sub>Crash Bandicoot</sub> | <img src="docs/capturas/smb.png" alt="Super Mario Bros." width="220"><br><sub>Super Mario Bros.</sub> | <img src="docs/capturas/nfs.png" alt="Need for Speed: Most Wanted" width="220"><br><sub>Need for Speed: Most Wanted</sub> |
-|:---:|:---:|:---:|
-| <img src="docs/capturas/crash-mapa.png" alt="Crash — mapa de niveles" width="220"><br><sub>Crash — mapa de niveles</sub> | <img src="docs/capturas/nfs-perfil.png" alt="NFS — crear perfil" width="220"><br><sub>NFS — crear perfil</sub> | <img src="docs/capturas/opciones-estirado.png" alt="Estirada y suavizada" width="220"><br><sub>Estirada y suavizada</sub> |
+[Download](https://github.com/deimercaro-dev/GBA-emulator-console/releases) · [Run it from the code](#run-it-from-the-code) · [How it works](#how-it-works) · [Documentation (Spanish)](#documentation) · [Leer en español](README.es.md)
 
-## Funcionalidades
+![The game Symbol★Merged running in the emulator: a star walks, jumps and opens a door with a switch](docs/capturas/gameplay.webp)
 
-- Emulación completa de la GBA con `rustboyadvance-ng` y BIOS libre incluida.
-- Pantalla de inicio con biblioteca de juegos, recientes, arrastrar y soltar y línea de comandos.
-- Teclado y **mandos** USB o Bluetooth, con teclas y botones reasignables.
-- Sonido con volumen y silencio.
-- Pausa, reinicio, avance rápido y save states en 4 ranuras.
-- Partidas guardadas (SRAM, Flash y EEPROM) en disco, automáticamente.
-- Imagen: escalado entero, estirar, suavizado, líneas de barrido, giro de 90°/180°/270° y pantalla completa.
-- Escritorio (Windows y Linux, ejecutables en Releases) y navegador (WebAssembly).
+<sub>Game: <a href="https://github.com/copyrat90/sym_merged">Symbol★Merged</a>, a free homebrew demo by Guyeon Yu. Its graphics are licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>. It is not included in this repository.</sub>
 
-## Probado con
+> **Status.** Version 0.1.0 runs commercial and homebrew games; see the [test log (Spanish)](docs/PRUEBAS.md). Controllers haven't been tried with real hardware, and in-game saves still need testing with more games. The interface is in Spanish.
 
-| Juego | Hasta dónde se probó | Windows | Linux |
-|---|---|:---:|:---:|
-| [Crash Bandicoot: The Huge Adventure](docs/capturas/crash.png) | Intro, mapa de niveles y primer nivel jugando (en Linux, hasta el menú de partidas) | ✅ | ✅ |
-| [Classic NES Series: Super Mario Bros.](docs/capturas/smb.png) | Nivel 1-1 jugando | ✅ | ✅ |
-| [Need for Speed: Most Wanted](docs/capturas/nfs.png) | Selección de idioma, título y creación de perfil | ✅ | — |
-| [Sonic Advance 3](docs/capturas/sonic3.png) | Arranque y registro de nombre | ✅ | — |
+## What it does
 
-Detalles, método y limitaciones conocidas en [docs/PRUEBAS.md](docs/PRUEBAS.md).
+- **Opens your games quickly.** Pick a folder and it becomes your library. You can also drag a file onto the window.
+- **Plays your way.** Use the keyboard or a USB or Bluetooth controller, and change any button.
+- **Saves at any moment.** Each game has four save slots, besides the save the game itself makes.
+- **Adjusts the picture.** Scale, stretch, smooth, add scanlines, rotate or go full screen.
+- **Needs no Nintendo BIOS.** It includes a free one from [Cult-of-GBA](https://github.com/Cult-of-GBA/BIOS).
 
-## Tecnologías
-
-| Pieza | Tecnología |
+| Home and library | Controls |
 |---|---|
-| Lenguaje | Rust 2024 (estable) |
-| Emulación | [`rustboyadvance-ng`](https://github.com/michelhe/rustboyadvance-ng) — CPU ARM7TDMI, PPU, APU, DMA, timers y cartucho; copia en `vendor/`, con parches documentados en `PARCHES.md` |
-| BIOS | [Cult-of-GBA](https://github.com/Cult-of-GBA/BIOS), libre e incluida: no hace falta la de Nintendo |
-| Ventana e interfaz | `eframe` / `egui` 0.37, render con `wgpu` (Vulkan, DirectX 12, Metal o WebGL2) |
-| Audio | `cpal` 0.18; el core genera las muestras a la frecuencia de la tarjeta (`set_sample_rate`) |
-| Mandos | `gilrs` 0.11: mandos USB y Bluetooth (XInput, DirectInput, evdev), botones reasignables |
-| Diálogo de archivos | `rfd` |
-| Configuración | `serde` + `ron`, guardada por `eframe` en la carpeta de datos del usuario |
-| Icono del ejecutable | `winresource` (incrusta `assets/icon.ico` en el `.exe` de Windows) |
-| Web | `trunk` + `wasm32-unknown-unknown`, `wasm-bindgen` y `web-sys` |
-| CI y publicación | GitHub Actions: formato, `clippy`, tests, compilación web y ejecutables de Windows y Linux (Ubuntu 22.04, glibc 2.35) que se abren 15 s en la CI antes de publicarse |
+| ![Home screen with buttons to open a game, choose a folder and try the demo](docs/capturas/home.webp) | ![Settings window with the key for each button, over a running game](docs/capturas/settings.webp) |
 
-## Qué hay
+## How it works
 
-- **`crates/gba-app`** — la aplicación: ventana, pantalla de inicio con biblioteca, teclado y mandos
-  reasignables, sonido, pausa, avance rápido, save states y ajustes. Portada de replica-NES.
-- **`crates/gba-core`** — API de emulación: cargar una ROM, emular frame a frame, imagen 240×160, audio
-  estéreo, botones, save states y partidas guardadas. Sin acceso a disco, lista para escritorio y web.
-- **`vendor/rustboyadvance-ng`** — el core que hace el trabajo (CPU ARM7TDMI, PPU, APU, DMA, timers,
-  cartucho), tomado de [rustboyadvance-ng](https://github.com/michelhe/rustboyadvance-ng) y parcheado.
-- **BIOS libre incluida** ([Cult-of-GBA](https://github.com/Cult-of-GBA/BIOS)): no hace falta la BIOS de Nintendo.
-
-## Usarlo
-
-Requiere [Rust](https://rustup.rs) estable (≥ 1.95).
-
-```sh
-cargo run -p gba-app --release                      # abre la app
-cargo run -p gba-app --release -- ruta/juego.gba    # ...con un juego
-cargo test --workspace                              # tests
-cargo run -p gba-core --release --example bench     # velocidad del core (~10x la real)
+```mermaid
+flowchart LR
+    IN["Keyboard<br/>and controllers"] --> APP["gba-app<br/>window, library, settings"]
+    APP -- "buttons" --> CORE["gba-core<br/>one frame at a time"]
+    CORE -- "picture and sound" --> APP
+    CORE --> UP["rustboyadvance-ng<br/>processor, graphics, audio"]
+    APP --> DISK[("Saves<br/>disk or browser")]
 ```
 
-Controles por defecto: flechas, `X` = A, `Z` = B, `A` = L, `S` = R, `Enter` = Start, `Retroceso` = Select.
-Todo lo demás está en [docs/USO.md](docs/USO.md).
+- **The emulation core is an open source project.** This repository builds on [rustboyadvance-ng](https://github.com/michelhe/rustboyadvance-ng) by Michel Heily, kept in `vendor/` with its fixes and changes [documented one by one (Spanish)](vendor/rustboyadvance-ng/PARCHES.md).
+- **The app never touches that core directly.** It talks to `gba-core`, a small layer without disk or window access. That is why the same code runs on the desktop and in the browser.
+- **Every executable is opened before it is published.** The release workflow starts each one for 15 seconds and stops if it closes.
 
-## Documentación
+## Run it from the code
 
-| Documento | Contenido |
+You need [Rust](https://rustup.rs) 1.95 or later. On Linux, install the [system libraries](docs/INSTALACION.md) first.
+
+```bash
+git clone https://github.com/deimercaro-dev/GBA-emulator-console.git
+cd GBA-emulator-console
+cargo run -p gba-app --release
+```
+
+Press **Probar la demo** to try it without a game. The default keys are the arrows, `X` for A, `Z` for B, `A` and `S` for L and R, and `Enter` for Start.
+
+## Documentation
+
+| Guide (Spanish) | What it covers |
 |---|---|
-| [docs/INSTALACION.md](docs/INSTALACION.md) | Ejecutable o compilación, requisitos y dónde conseguir ROMs |
-| [docs/USO.md](docs/USO.md) | Cómo usar la app: cargar juegos, controles, guardado, sonido e imagen |
-| [docs/WEB.md](docs/WEB.md) | Versión web: compilar con `trunk`, diferencias con el escritorio |
-| [docs/PRUEBAS.md](docs/PRUEBAS.md) | Juegos probados en Windows y Linux, capturas y limitaciones conocidas |
-| [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md) | Diagramas, Capas, API de `gba-core`, funcionamiento de la app, decisiones de diseño |
-| [docs/REFERENCIAS.md](docs/REFERENCIAS.md) | Cores, tests, documentación y herramientas evaluados; por qué se eligió cada uno |
-| [docs/ROADMAP.md](docs/ROADMAP.md) | Qué está hecho, qué falta y el plan hacia la Nintendo DS |
-| [docs/GUIA-DESARROLLO.md](docs/GUIA-DESARROLLO.md) | Entorno, comandos, flujo de ramas y convención de commits |
-| [CHANGELOG.md](CHANGELOG.md) | Cambios por versión |
+| [Install](docs/INSTALACION.md) | Downloads, requirements and where to find free games |
+| [Use](docs/USO.md) | Controls, saves, sound and picture |
+| [Web version](docs/WEB.md) | Build it for the browser |
+| [Architecture](docs/ARQUITECTURA.md) | Layers, diagrams and design decisions |
+| [Tests](docs/PRUEBAS.md) | Games tried and known limits |
+| [Roadmap](docs/ROADMAP.md) | What is done and what comes next |
+| [Contribute](CONTRIBUTING.md) | Environment, branches and commits |
 
-## Licencia
+It is the second step of a series that began with [replica-NES](https://github.com/deimercaro-dev/replica-NES).
 
-[MIT](LICENSE). El código de terceros conserva su licencia (también MIT): ver
-[`vendor/rustboyadvance-ng`](vendor/rustboyadvance-ng/PARCHES.md) y
-[`crates/gba-core/bios`](crates/gba-core/bios/LICENSE-cult-of-gba).
+## Licence
 
-No se incluyen ni se distribuyen ROMs comerciales ni la BIOS de Nintendo.
+[MIT](LICENSE). The third-party core and BIOS keep their own MIT licences.
+
+This project is not affiliated with Nintendo. It includes no commercial games and no Nintendo BIOS.

@@ -5,6 +5,11 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ## [Sin publicar]
 
+### Cambiado
+
+- Documentación: portada nueva en inglés y español, con capturas de un juego libre en lugar de juegos comerciales.
+- Documentación: enlaces actualizados al usuario actual de GitHub.
+
 ## [0.1.0] - 2026-11-18
 
 Primera versión: emulador de Game Boy Advance para escritorio y web.

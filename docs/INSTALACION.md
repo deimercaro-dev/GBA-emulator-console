@@ -28,7 +28,7 @@ Para medir la velocidad en tu equipo: `cargo run -p gba-core --release --example
 
 ## Opción A: ejecutable
 
-1. Abre la página de [Releases](https://github.com/DEIMER-PY/GBA-emulator-console/releases) del repositorio. El repositorio es privado: hay que iniciar sesión en GitHub con una cuenta que tenga acceso.
+1. Abre la página de [Releases](https://github.com/deimercaro-dev/GBA-emulator-console/releases) del repositorio.
 2. Descarga el archivo de tu sistema de la versión más reciente.
 3. Ábrelo. No hay instalador: es un único archivo que puedes guardar donde quieras.
 
@@ -106,7 +106,7 @@ curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 ### 2. Descargar y compilar
 
 ```sh
-git clone https://github.com/DEIMER-PY/GBA-emulator-console.git
+git clone https://github.com/deimercaro-dev/GBA-emulator-console.git
 cd GBA-emulator-console
 cargo build -p gba-app --release
 ```
